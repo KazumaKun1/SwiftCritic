@@ -18,7 +18,7 @@ Fully offline — powered by Apple's on-device Foundation Models framework. No a
 
 ## Features
 
-- **AI-generated challenges** — Swift code snippets with intentional issues, generated on-device
+- **On-device generated challenges** — Swift code snippets with intentional issues, generated on-device via Foundation Models; generation reliability is inconsistent (see warning above)
 - **Three difficulty levels** — Easy (obvious, single issue) to Hard (multiple hidden issues requiring reasoning)
 - **Five categories** — Naming, Logic, Security, Memory, Architecture
 - **Inline + overall feedback** — Highlight specific lines to comment on, with an optional overall summary

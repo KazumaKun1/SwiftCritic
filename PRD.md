@@ -226,9 +226,9 @@ Across 4 evaluation runs on a controlled input with a known ground truth, only 1
 
 ### Architectural Decision
 
-Given these limitations, v1 uses **curated challenges** — code snippets written or verified by a capable model (e.g., Gemini 1.5 Pro, Claude) and bundled in the app — rather than on-device generation. The Foundation Models session is used only for evaluation (Turn 2), where performance is more acceptable despite inconsistency.
+Given these limitations, v1 ships with on-device generation as the only challenge source — there is no bundled or curated content pipeline. Generation remains unreliable for the reasons above, and this is disclosed to the user rather than papered over with pre-written challenges. Evaluation (Turn 2) is comparatively more usable, though still inconsistent, and is the stronger half of the two-turn flow.
 
-The app architecture is forward-compatible: when Apple ships a larger or better-calibrated on-device model in a future iOS release, the generation path can be restored without changes to the rest of the codebase.
+The app architecture is forward-compatible: when Apple ships a larger or better-calibrated on-device model in a future iOS release, generation reliability should improve without requiring changes to the rest of the codebase.
 
 ---
 

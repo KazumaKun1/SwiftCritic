@@ -13,7 +13,7 @@ extension CodeFeedback {
             .joined(separator: "\n")
 
         let commentList = inlineComments
-            .map { "- Line \($0.line): \($0.comment) [severity: \($0.severity.rawValue)]" }
+            .map { "- Line \($0.line): \($0.comment) [severity: \($0.severity.rawValue.capitalized)]" }
             .joined(separator: "\n")
 
         return """

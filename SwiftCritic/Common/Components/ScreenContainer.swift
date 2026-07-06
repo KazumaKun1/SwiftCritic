@@ -8,17 +8,21 @@
 import SwiftUI
 
 struct ScreenContainer<Content: View>: View {
+    let alignment: HorizontalAlignment
+    
     @ViewBuilder var content: Content
     
     var body: some View {
         GeometryReader { proxy in
             ScrollView {
-                content
+                VStack(alignment: alignment) {
+                    content
+                }
+                .frame(minHeight: proxy.size.height)
             }
-            .padding(.bottom)
-            .frame(width: proxy.size.width, height: proxy.size.height)
             .scrollBounceBehavior(.basedOnSize)
-            .ignoresSafeArea(edges: .bottom)
         }
+        .padding(.bottom)
+        .ignoresSafeArea(edges: .bottom)
     }
 }

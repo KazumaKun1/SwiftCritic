@@ -7,6 +7,8 @@
 
 // TODO: - For future implementation, find a way to make this avoid OCP violation even enum are supposed to be exhaustive.
 
+import Foundation
+
 nonisolated extension Category {
     var name: String {
         switch self {
@@ -16,17 +18,6 @@ nonisolated extension Category {
         case .memoryManagement: "Memory Management"
         case .concurrency: "Concurrency"
         case .apiDesign: "API Design"
-        }
-    }
-    
-    var subCategoryName: String {
-        switch self {
-        case .designPatterns(let sub): sub.rawValue
-        case .programmingPrinciples(let sub): sub.name
-        case .logicControlFlow(let sub): sub.name
-        case .memoryManagement(let sub): sub.name
-        case .concurrency(let sub): sub.name
-        case .apiDesign(let sub): sub.name
         }
     }
 }

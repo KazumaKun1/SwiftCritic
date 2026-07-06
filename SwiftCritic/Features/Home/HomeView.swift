@@ -9,11 +9,21 @@ import SwiftUI
 import SwiftData
 
 struct HomeView: View {
-    @Environment(\.modelContext) private var modelContext
     let viewModel: HomeViewModel
+    
+    @Query private var sessions: [SessionRecord]
+    
+    init(viewModel: HomeViewModel) {
+        var descriptor = FetchDescriptor<SessionRecord>()
+        descriptor.fetchLimit = 1
+        
+        _sessions = Query(descriptor)
+        
+        self.viewModel = viewModel
+    }
 
     var body: some View {
-        if !modelContext.exists(SessionRecord.self) {
+        if sessions.isEmpty {
             FirstTimeUserView(viewModel: viewModel)
         } else {
             ExistingUserView(viewModel: viewModel)

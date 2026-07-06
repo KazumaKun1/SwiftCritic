@@ -9,21 +9,22 @@ import SwiftUI
 import SwiftData
 
 struct ExistingUserView: View {
-    @State var viewModel: HomeViewModel
-    
+    let viewModel: HomeViewModel
+
     @Query(sort: \SessionConfiguration.date) private var recentConfigurations: [SessionConfiguration]
     @Query(sort: \SessionRecord.date) private var recentSessions: [SessionRecord]
-    
+
     init(viewModel: HomeViewModel) {
         var configurationDescriptor = FetchDescriptor<SessionConfiguration>()
         var sessionDescriptor = FetchDescriptor<SessionRecord>()
-        
+
         configurationDescriptor.fetchLimit = 2
         sessionDescriptor.fetchLimit = 5
-        
+
         _recentConfigurations = Query(configurationDescriptor)
         _recentSessions = Query(sessionDescriptor)
-        _viewModel = State(initialValue: viewModel)
+        
+        self.viewModel = viewModel
     }
     
     var body: some View {
@@ -92,7 +93,7 @@ private extension ExistingUserView {
                     .font(.footnote)
                     .foregroundStyle(.secondary)
                 Spacer()
-                if configurations.count > 2 {
+                if configurations.count >= 2 {
                     SeeAllButton {
                         
                     }
@@ -153,7 +154,7 @@ private extension ExistingUserView {
                 Text("Recent sessions")
                     .font(.callout)
                 Spacer()
-                if sessions.count > 5 {
+                if sessions.count >= 5 {
                     SeeAllButton {
                         
                     }

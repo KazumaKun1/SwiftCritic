@@ -19,7 +19,8 @@ struct SessionConfigurationView: View {
             return
         }
         
-        _configuration = State(initialValue: SessionConfiguration(difficulty: .easy, category: .none, date: .now))
+        // TODO: - Adjust this for the category to have a default non-selected value
+        _configuration = State(initialValue: SessionConfiguration(difficulty: .easy, category: .concurrency(.actorIsolation), date: .now))
     }
     
     var body: some View {
@@ -74,9 +75,9 @@ struct SessionConfigurationView: View {
                         .font(.caption)
                 }
                 .padding(.bottom, 2)
-                
-                Picker("", selection: <#T##Binding<Hashable>#>, content: <#T##() -> View#>)
             }
+            
+            // TODO: - Implement the rest of the UIs here
         }
     }
 }

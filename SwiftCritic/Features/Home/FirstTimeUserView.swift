@@ -8,7 +8,7 @@
 import SwiftUI
 
 struct FirstTimeUserView: View {
-    @State var viewModel: HomeViewModel
+    let viewModel: HomeViewModel
     
     var body: some View {
         VStack(alignment: .leading) {

@@ -15,7 +15,9 @@ struct SwiftCriticApp: App {
     let sharedModelContainer: ModelContainer = {
         let schema = Schema([
             SessionRecord.self,
+            SessionConfiguration.self
         ])
+        
         let modelConfiguration = ModelConfiguration(schema: schema, isStoredInMemoryOnly: false)
 
         do {
@@ -27,23 +29,7 @@ struct SwiftCriticApp: App {
 
     var body: some Scene {
         WindowGroup {
-            NavigationStack(path: $coordinator.path) {
-                HomeView()
-                    .navigationDestination(for: AppRoute.self) { route in
-                        switch route {
-                        case .configuration:
-                            Text("Challenge Config")
-                        case .review:
-                            Text("Review")
-                        case .result:
-                            Text("Result")
-                        case .history:
-                            Text("History")
-                        }
-                    }
-            }
-            .tint(.orange)
-            .environment(coordinator)
+            AppCoordinatorView(coordinator: coordinator)
         }
         .modelContainer(sharedModelContainer)
     }

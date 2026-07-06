@@ -5,7 +5,11 @@
 //  Created by Arviejhay Alejandro on 6/29/26.
 //
 
-nonisolated enum DesignPatternSubcategory: String, Codable, CaseIterable {
+protocol SubCategoryDisplayable: CaseIterable {
+    var displayName: String { get }
+}
+
+nonisolated enum DesignPatternSubcategory: String, Codable, SubCategoryDisplayable {
     case builder
     case factory
     case singleton
@@ -16,44 +20,56 @@ nonisolated enum DesignPatternSubcategory: String, Codable, CaseIterable {
     case decorator
     case composite
     case coordinator
+    
+    var displayName: String { rawValue }
 }
 
-nonisolated enum ProgrammingPrincipleSubcategory: String, Codable, CaseIterable {
+nonisolated enum ProgrammingPrincipleSubcategory: String, Codable, SubCategoryDisplayable {
     case solid
     case dry
     case yagni
     case kiss
     case separationOfConcerns
+    
+    var displayName: String { name }
 }
 
-nonisolated enum LogicControlFlowSubcategory: String, Codable, CaseIterable {
+nonisolated enum LogicControlFlowSubcategory: String, Codable, SubCategoryDisplayable {
     case offByOne
     case optionalMisuse
     case missingGuardClause
     case forceUnwrap
     case conditionError
+    
+    var displayName: String { name }
 }
 
-nonisolated enum MemoryManagementSubcategory: String, Codable, CaseIterable {
+nonisolated enum MemoryManagementSubcategory: String, Codable, SubCategoryDisplayable {
     case retainCycles
     case weakUnownedMisuse
     case closureCaptures
     case arcPitfalls
     case deinitNotCalled
+    
+    var displayName: String { name }
 }
 
-nonisolated enum ConcurrencySubcategory: String, Codable, CaseIterable {
+nonisolated enum ConcurrencySubcategory: String, Codable, SubCategoryDisplayable {
     case actorIsolation
     case raceConditions
     case taskMisuse
     case asyncAwaitErrors
     case sendableViolations
+    
+    var displayName: String { name }
 }
 
-nonisolated enum APIDesignSubcategory: String, Codable, CaseIterable {
+nonisolated enum APIDesignSubcategory: String, Codable, SubCategoryDisplayable {
     case namingClarity
     case accessControl
     case leakingInternals
     case functionSignatures
     case protocolMisuse
+    
+    var displayName: String { name }
 }

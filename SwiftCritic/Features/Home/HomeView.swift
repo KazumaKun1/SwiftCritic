@@ -9,20 +9,18 @@ import SwiftUI
 import SwiftData
 
 struct HomeView: View {
-    @Query private var sessions: [SessionRecord]
+    @Environment(\.modelContext) private var modelContext
+    let viewModel: HomeViewModel
 
     var body: some View {
-//        if sessions.isEmpty {
-//            FirstTimeUserView()
-//        } else {
-//            ExistingUserView(sessions: sessions)
-//        }
-        // TODO: - Remove this once the whole feature for home is working. As of now, we will use mock configurations.
-        ExistingUserView(sessions: sessions, mockConfigurations: SessionConfiguration.mocks)
+        if !modelContext.exists(SessionRecord.self) {
+            FirstTimeUserView(viewModel: viewModel)
+        } else {
+            ExistingUserView(viewModel: viewModel)
+        }
     }
 }
 
 #Preview {
-    HomeView()
-        .modelContainer(for: SessionRecord.self, inMemory: true)
+    HomeView(viewModel: HomeViewModel(coordinator: AppCoordinator()))
 }

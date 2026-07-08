@@ -7,7 +7,7 @@
 import Foundation
 @testable import SwiftCritic
 
-struct AIServiceInput {
+struct AIServiceGenerationCodeInput {
     let difficulty: Difficulty
     let category: SwiftCritic::Category
     let date: Date

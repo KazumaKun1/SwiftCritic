@@ -9,10 +9,33 @@
 
 final class MockAIService: AIServiceProtocol {
     func generateCode(from configuration: SessionConfiguration) async throws -> CodeChallenge {
-        CodeChallenge(code: "Test code", issues: [])
+        CodeChallenge(code: MC.GenerateCode.code,
+                      issues: [
+                                .init(
+                                        description: MC.GenerateCode.CodeIssue.description,
+                                        lineHint: MC.GenerateCode.CodeIssue.lintHint,
+                                        severity: MC.GenerateCode.CodeIssue.severity,
+                                        visibilityLevel: MC.GenerateCode.CodeIssue.severity
+                                    )
+                      ])
     }
     
     func evaluateComments(challenge: CodeChallenge, feedback: CodeFeedback) async throws -> ReviewEvaluation {
-        ReviewEvaluation(caught: [], missed: [], falsePositives: [], score: 50, feedback: "")
+        ReviewEvaluation(caught: [
+            .init(
+                defectDescription: MC.EvaluateComments.description,
+                userComment: MC.EvaluateComments.userComment,
+                severityNote: MC.EvaluateComments.Caught.severityNote
+            )
+        ], missed: [
+            .init(
+                defectDescription: MC.EvaluateComments.description,
+                explanation: MC.EvaluateComments.explaination
+            )
+        ], falsePositives: [
+            .init(
+                userComment: MC.EvaluateComments.userComment,
+                explanation: MC.EvaluateComments.explaination)
+        ], score: MC.EvaluateComments.score, feedback: MC.EvaluateComments.feedback)
     }
 }

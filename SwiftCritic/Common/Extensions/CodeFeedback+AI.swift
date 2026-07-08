@@ -5,6 +5,8 @@
 //  Created by Arviejhay Alejandro on 7/1/26.
 //
 
+import Foundation
+
 extension CodeFeedback {
     func evaluationPrompt(for challenge: CodeChallenge) -> String {
         let defectList = challenge.issues

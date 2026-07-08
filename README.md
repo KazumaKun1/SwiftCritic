@@ -4,6 +4,8 @@ A native iOS app for practicing code review skills. Review AI-generated Swift co
 
 Fully offline — powered by Apple's on-device Foundation Models framework. No account, no API key, no data leaving your device.
 
+Prototype Design generated via Claude Design: [SwiftCritic Design](https://github.com/user-attachments/files/29796271/SwiftCritic.design.pdf)
+
 ---
 
 > **⚠️ Foundation Models Constraint**

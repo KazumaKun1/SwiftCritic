@@ -15,7 +15,7 @@ final class MockAIService: AIServiceProtocol {
                                         description: MC.GenerateCode.CodeIssue.description,
                                         lineHint: MC.GenerateCode.CodeIssue.lintHint,
                                         severity: MC.GenerateCode.CodeIssue.severity,
-                                        visibilityLevel: MC.GenerateCode.CodeIssue.severity
+                                        visibilityLevel: MC.GenerateCode.CodeIssue.visibilityLevel
                                     )
                       ])
     }

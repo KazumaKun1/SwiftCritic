@@ -8,6 +8,9 @@
 nonisolated extension Category {
     var promptHint: String {
         switch self {
+        case .none:
+            assertionFailure("Category.promptHint was accessed with .none — a category must be selected before generating code")
+            return ""
         case .designPatterns(let sub):
             return "a Swift class or struct that misuses the \(sub.rawValue) design pattern"
         case .programmingPrinciples(let sub):

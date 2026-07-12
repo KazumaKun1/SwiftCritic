@@ -7,9 +7,8 @@
 
 import SwiftUI
 
-struct GeneralButton: View {
-    var text: String
-    var iconName: String?
+struct GeneralButton<Content: View>: View {
+    @ViewBuilder let content: Content
     
     let action: () -> Void
     
@@ -18,11 +17,7 @@ struct GeneralButton: View {
             action()
         } label: {
             HStack {
-                Text(text)
-                if let iconName {
-                    Image(systemName: iconName)
-                        .font(.caption)
-                }
+                content
             }
             .frame(maxWidth: .infinity)
             .padding(.vertical, 10)
@@ -33,5 +28,5 @@ struct GeneralButton: View {
 }
 
 #Preview {
-    GeneralButton(text: "Start your first review", iconName: "arrow.right", action: {})
+    GeneralButton(content: { Text("Start your first review") }, action: {})
 }

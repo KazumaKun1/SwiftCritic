@@ -12,6 +12,15 @@ import SwiftData
 struct SwiftCriticApp: App {
     @State private var coordinator = AppCoordinator()
     
+    init() {
+        let attributes: [NSAttributedString.Key: Any] = [
+            .font: UIFont.systemFont(ofSize: 15, weight: .medium)
+        ]
+        
+        UISegmentedControl.appearance().setTitleTextAttributes(attributes, for: .normal)
+        UISegmentedControl.appearance().selectedSegmentTintColor = UIColor.systemOrange
+    }
+    
     let sharedModelContainer: ModelContainer = {
         let schema = Schema([
             SessionRecord.self,

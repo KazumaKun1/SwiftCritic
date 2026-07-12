@@ -28,7 +28,11 @@ struct FirstTimeUserView: View {
             }
             
             // MARK: - Action
-            GeneralButton(text: "Start your first review", iconName: "arrow.right") {
+            GeneralButton {
+                Text("Start your first review")
+                Image(systemName: Constants.Symbol.arrowRight)
+                    .font(.caption)
+            } action: {
                 viewModel.startReviewTapped(with: nil)
             }
         }
@@ -67,6 +71,29 @@ private extension FirstTimeUserView {
                 NumberedStepRow(number: 1, text: "Pick a category & difficulty", color: .pink)
                 NumberedStepRow(number: 2, text: "Flag suspect lines & comment", color: .blue)
                 NumberedStepRow(number: 3, text: "Get scored feedback instantly", color: .green)
+            }
+        }
+    }
+    
+    struct NumberedStepRow: View {
+        var number: Int
+        var text: String
+        var color: Color
+        
+        var body: some View {
+            HStack(spacing: 10) {
+                Text("\(number)")
+                    .padding(.horizontal, 15)
+                    .padding(.vertical, 10)
+                    .foregroundStyle(color)
+                    .background(
+                        RoundedRectangle(cornerRadius: 10)
+                            .fill(color.opacity(0.2))
+                    )
+                Text(text)
+                    .frame(maxWidth: .infinity, alignment: .leading)
+                    .foregroundColor(.primary)
+                Spacer()
             }
         }
     }

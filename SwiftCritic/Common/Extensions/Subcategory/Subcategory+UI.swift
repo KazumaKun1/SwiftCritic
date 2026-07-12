@@ -7,6 +7,23 @@
 
 // TODO: - For future implementation, find a way to make this avoid OCP violation even enum are supposed to be exhaustive.
 
+nonisolated extension DesignPatternSubcategory {
+    var name: String {
+        switch self {
+        case .builder: "Builder"
+        case .factory: "Factory"
+        case .singleton: "Singleton"
+        case .adapter: "Adapter"
+        case .facade: "Facade"
+        case .observer: "Observer"
+        case .strategy: "Strategy"
+        case .decorator: "Decorator"
+        case .composite: "Composite"
+        case .coordinator: "Coordinator"
+        }
+    }
+}
+
 nonisolated extension ProgrammingPrincipleSubcategory {
     var name: String {
         switch self {

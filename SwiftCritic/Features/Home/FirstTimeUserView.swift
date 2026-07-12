@@ -92,7 +92,7 @@ private extension FirstTimeUserView {
                     )
                 Text(text)
                     .frame(maxWidth: .infinity, alignment: .leading)
-                    .foregroundColor(.primary)
+                    .foregroundStyle(.primary)
                 Spacer()
             }
         }

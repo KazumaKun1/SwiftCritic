@@ -67,6 +67,7 @@ private extension SessionConfigurationView {
                         .foregroundStyle(.gray)
                         .font(.title)
                 }
+                .accessibilityLabel("Close button")
             }
             .padding(.bottom)
         }
@@ -241,7 +242,7 @@ private extension SessionConfigurationView {
                     currentValue: $config.subtlety.enumToDouble(),
                     numberOfOptions: Subtlety.allCases.count,
                     leftSliderTitle: Subtlety.obvious.name,
-                    rightSliderTitle: Subtlety.wellHidden.name
+                    rightSliderTitle: Subtlety.hidden.name
                 )
                 .padding(.bottom)
                 

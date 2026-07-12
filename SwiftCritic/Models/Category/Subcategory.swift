@@ -5,8 +5,14 @@
 //  Created by Arviejhay Alejandro on 6/29/26.
 //
 
-protocol SubCategoryDisplayable: CaseIterable {
+protocol SubCategoryDisplayable: CaseIterable, Hashable {
     var displayName: String { get }
+}
+
+extension SubCategoryDisplayable {
+    func isEqualTo(_ other: any SubCategoryDisplayable) -> Bool {
+        isEqual(other)
+    }
 }
 
 nonisolated enum DesignPatternSubcategory: String, Codable, SubCategoryDisplayable {
@@ -21,7 +27,7 @@ nonisolated enum DesignPatternSubcategory: String, Codable, SubCategoryDisplayab
     case composite
     case coordinator
     
-    var displayName: String { rawValue }
+    var displayName: String { name }
 }
 
 nonisolated enum ProgrammingPrincipleSubcategory: String, Codable, SubCategoryDisplayable {

@@ -5,7 +5,7 @@
 //  Created by Arviejhay Alejandro on 6/29/26.
 //
 
-nonisolated enum Difficulty: Codable, CaseIterable {
+nonisolated enum Difficulty: Codable, CaseIterable, Hashable {
     case easy
     case medium
     case hard

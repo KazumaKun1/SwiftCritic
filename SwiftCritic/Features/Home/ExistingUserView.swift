@@ -60,7 +60,11 @@ struct ExistingUserView: View {
             }
             
             // MARK: - Action
-            GeneralButton(text: "Start Review", iconName: "arrow.right") {
+            GeneralButton {
+                Text(Constants.Button.startReview)
+                Image(systemName: Constants.Symbol.arrowRight)
+                    .font(.caption)
+            } action: {
                 viewModel.startReviewTapped(with: nil)
             }
         }
@@ -126,7 +130,7 @@ private extension ExistingUserView {
                     VStack(alignment: .leading, spacing: 5) {
                         Text(configuration.category.name)
                             .font(.headline)
-                        Text(configuration.category.subCategory.displayName)
+                        Text(configuration.category.subCategory?.displayName ?? "")
                             .font(.caption)
                             .foregroundStyle(.secondary)
                     }
@@ -174,7 +178,7 @@ private extension ExistingUserView {
                 VStack(alignment: .leading) {
                     Text(session.category.name)
                         .font(.headline)
-                    Text("\(session.date.relativeDisplay) - \(session.category.subCategory.displayName)")
+                    Text("\(session.date.relativeDisplay) - \(session.category.subCategory?.displayName ?? "")")
                         .font(.caption)
                         .foregroundStyle(.secondary)
                 }
